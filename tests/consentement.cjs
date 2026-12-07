@@ -27,7 +27,7 @@ async function main() {
       const url = route.request().url();
       if (url.startsWith(origin)) return route.continue();
       external.push(url);
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tools: [], editingEnabled: false }) });
+      return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': origin.slice(0, -1), 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'content-type' }, body: JSON.stringify({ tools: [], editingEnabled: false }) });
     });
     const page = await ctx.newPage();
     page.on('pageerror', error => errors.push(error.message));
