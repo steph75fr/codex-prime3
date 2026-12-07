@@ -64,8 +64,9 @@ async function main() {
     assert.deepEqual(external, []);
     console.log('PASS: keyboard toggle, persistence, Escape withdrawal, no external request after refusal');
     await page.getByRole('button', { name: 'Charger les données en ligne (Cloudflare)' }).click();
-    await page.waitForLoadState('networkidle');
-    assert.equal(external.length, 2);
+    await page.getByText('R2 vide. Authentification nécessaire pour initialiser.', { exact: true }).waitFor();
+    assert(external.includes('https://codex-prime3-api.boite98-git.workers.dev/api/status'));
+    assert(external.includes('https://codex-prime3-api.boite98-git.workers.dev/api/tools'));
     assert(external.every(url => url.startsWith('https://codex-prime3-api.boite98-git.workers.dev/api/')));
     console.log('PASS: Worker requested only through explicit activation (mocked response)');
     await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.version = 'obsolete'; localStorage.setItem(k, JSON.stringify(s)); }, key);
